@@ -10,17 +10,17 @@ interface Wish {
 // Имя, по которому список хранится в VS Code.
 const STORAGE_KEY = 'wishlist.items';
 
-/** Получает сохранённый список или возвращает пустой массив, если список ещё не создан. */
+// Получает сохранённый список или возвращает пустой массив, если список ещё не создан.
 function readWishes(context: vscode.ExtensionContext): Wish[] {
   return context.globalState.get<Wish[]>(STORAGE_KEY, []);
 }
 
-/** Сохраняет переданный список в постоянном хранилище расширения VS Code. */
+// Сохраняет переданный список в постоянном хранилище расширения VS Code. 
 async function saveWishes(context: vscode.ExtensionContext, wishes: Wish[]): Promise<void> {
   await context.globalState.update(STORAGE_KEY, wishes);
 }
 
-/** Регистрирует команды плагина при его запуске в Visual Studio Code. */
+// Регистрирует команды плагина при его запуске в Visual Studio Code. 
 export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     // Команда добавляет желание после ввода названия, цены и приоритета.
